@@ -273,7 +273,7 @@ class AceMusicFlashLoopLM(LMStages):
         options.update(
             mamba_ssm_cache_dtype="float32",
             model=str(checkpoint),
-            dtype="bfloat16",
+            dtype=os.environ.get("ACEMUSIC_VLLM_DTYPE", "bfloat16"),
             tensor_parallel_size=1,
             language_model_only=True,
             max_model_len=self.context,
